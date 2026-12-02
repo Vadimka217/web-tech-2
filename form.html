@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <title>Заказ — iStore</title>
+    <link rel="stylesheet" href="./css/my.css">
+</head>
+
+<body>
+<div class="container">
+
+    <header class="site-header">
+        <p class="brand"><span class="brand-icon">i</span><span>Store</span></p>
+        <nav>
+            <ul>
+                <li><a href="./index.html">Главная</a></li>
+                <li><a href="./shop.html">Каталог</a></li>
+                <li><a class="active" aria-current="page" href="./form.html">Заказ</a></li>
+                <li><a href="./program.html">Я и моя образовательная программа</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Оформление заказа</h1>
+        <p>Все поля уже заполнены значениями по умолчанию, их можно изменить.</p>
+
+        <form action="https://httpbin.org/post" method="post" target="_blank">
+
+            <!-- Скрытое поле: уходит на сервер, пользователь его не видит -->
+            <input type="hidden" name="store_id" value="istore-msk-01">
+
+            <label>Модель и цвет
+                <select id="model-color" name="product_code">
+                    <option value="ipduo-silver">iPhone Duo — серебристый</option>
+                    <option value="ipduo-blue">iPhone Duo — синий</option>
+                    <option value="ip18promax-white">iPhone 18 Pro Max — белый</option>
+                    <option value="ip18promax-black">iPhone 18 Pro Max — чёрный</option>
+                    <option value="ip18promax-blue">iPhone 18 Pro Max — голубой</option>
+                    <option value="ip18promax-burgundy">iPhone 18 Pro Max — бордовый</option>
+                    <option value="ip18pro-white">iPhone 18 Pro — белый</option>
+                    <option value="ip18pro-black">iPhone 18 Pro — чёрный</option>
+                    <option value="ip18pro-blue">iPhone 18 Pro — голубой</option>
+                    <option value="ip18pro-burgundy">iPhone 18 Pro — бордовый</option>
+                </select>
+            </label>
+
+            <label>Объём памяти
+                <select id="memory" name="memory">
+                    <option value="512 ГБ">512 ГБ</option>
+                    <option value="1 ТБ">1 ТБ</option>
+                    <option value="2 ТБ">2 ТБ</option>
+                </select>
+            </label>
+
+            <label>Количество, шт.
+                <input type="number" name="quantity" min="1" max="5" value="1">
+            </label>
+
+            <fieldset>
+                <legend>Способ доставки</legend>
+                <label><input type="radio" name="delivery_type" value="courier" checked> Курьером</label>
+                <label><input type="radio" name="delivery_type" value="pickup"> Самовывоз</label>
+                <label><input type="radio" name="delivery_type" value="post"> Почтой</label>
+            </fieldset>
+
+            <label>Имя получателя
+                <input type="text" name="customer_name" value="Павлов Вадим" placeholder="Введите имя получателя" required>
+            </label>
+
+            <div id="address-field">
+                <label>Адрес доставки
+                    <input type="text" name="address" value="г. Москва, ул. Примерная, д. 1, кв. 1" placeholder="Введите адрес доставки" required>
+                </label>
+            </div>
+
+            <button type="submit" class="button">Оформить заказ</button>
+        </form>
+    </main>
+
+    <footer>
+        <p>© 2026 iStore — учебный проект</p>
+    </footer>
+
+</div>
+
+<script src="./js/form.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <title>Я и моя образовательная программа</title>
+    <link rel="stylesheet" href="./css/my.css">
+</head>
+
+<body>
+<div class="container">
+
+    <header class="site-header">
+        <p class="brand"><span class="brand-icon">i</span><span>Store</span></p>
+        <nav>
+            <ul>
+                <li><a href="./index.html">Главная</a></li>
+                <li><a href="./shop.html">Каталог</a></li>
+                <li><a href="./form.html">Заказ</a></li>
+                <li><a class="active" aria-current="page" href="./program.html">Я и моя образовательная программа</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="top_of_page">
+
+        <div class="page-nav">
+            <a href="#section_1">О программе</a>
+            <a href="#section_2">Основные участники</a>
+            <a href="#top_of_page">К началу страницы</a>
+        </div>
+
+        <h2 id="section_1">О программе</h2>
+        <!-- Тексты подставляет js/program.js из файла data/program.json -->
+        <p id="program-description"></p>
+        <p id="program-details"></p>
+        <p id="program-link"></p>
+        <a href="#top_of_page">К началу страницы</a>
+
+        <h2 id="section_2">Основные участники</h2>
+        <div id="people-list" class="people"></div>
+        <a href="#top_of_page">К началу страницы</a>
+    </main>
+
+    <footer>
+        <p>© 2026 iStore — учебный проект</p>
+    </footer>
+
+</div>
+
+<script src="./js/program.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,569 @@
+/* Общие стили для всех страниц */
+
+/* Цветовая палитра и настройка тёмных системных элементов */
+:root {
+  --accent: #4b9be8;
+  --accent-soft: #78b5f0;
+  --text: #f5f5f7;
+  --light: #2c2c2e;
+  --border: #48484a;
+  --background: #1c1c1e;
+  --surface: #242426;
+  --muted: #a1a1a6;
+  color-scheme: dark;
+}
+
+/* Корректный расчёт ширины и высоты с padding и рамками */
+* { box-sizing: border-box; }
+
+/* Плавная прокрутка и резерв места под полосу прокрутки */
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+/* Общие шрифт, фон, цвет текста и высота строк */
+body {
+  margin: 0;
+  font-family: "Segoe UI Variable", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* Адаптивные картинки в пределах родительского блока */
+img { 
+  display: block;
+  max-width: 100%; 
+}
+
+/* Общий вид ссылок */
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* Область нажатия обычных ссылок в основном содержимом */
+main a:not(.button) {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 10px;
+}
+
+/* Подсветка обычных ссылок под курсором */
+main a:not(.button):hover {
+  background: var(--light);
+}
+
+/* Общая панель переходов к разделам страницы */
+.page-nav {
+  border: 1px solid var(--border);
+}
+
+/* Вид и размеры ссылок в якорной панели */
+.page-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  color: var(--accent-soft);
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+/* Подсветка ссылки якорной панели при наведении */
+main .page-nav a:not(.button):hover {
+  background: rgba(120, 181, 240, 0.12);
+  color: var(--text);
+}
+
+/* Рамка страницы: на широких экранах по центру, на узких на всю ширину */
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* Отступы обычной шапки */
+header { 
+  padding: 20px 0 8px; 
+}
+
+/* Базовое оформление названия магазина */
+.brand { 
+  margin: 0; 
+  font-size: 1.4rem; 
+  font-weight: bold; 
+}
+
+/* Главное меню, подсвечена классом active */
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0 0 8px;
+  list-style: none;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Отступы и форма ссылок верхнего меню */
+nav a {
+  display: block;
+  padding: 8px 14px;
+  border-radius: 12px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* Подсветка пункта верхнего меню при наведении */
+nav a:hover { 
+  background: var(--light); 
+}
+
+/* Выделение страницы, на которой сейчас находится посетитель */
+nav a.active { 
+  background: var(--accent);
+  color: #ffffff; 
+}
+
+/* Отступы вокруг основного содержимого */
+main { 
+  padding: 24px 0; 
+}
+
+/* Размер и отступ главного заголовка */
+h1 { 
+  margin: 0 0 16px;
+  font-size: 1.8rem; 
+}
+
+/* Размер и интервалы заголовков разделов */
+h2 { 
+  margin: 32px 0 12px; 
+  font-size: 1.3rem; 
+}
+
+.page-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding: 10px 14px;
+  background: var(--light);
+  border-radius: 12px;
+}
+
+/* Карточки каталога: адаптивная сетка без стандартных маркеров списка */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+/* Фон, рамка и внутренние отступы карточки товара */
+.card {
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+/* Отступ под фото товара и скругление его углов */
+.card img { margin-bottom: 8px; border-radius: 12px; }
+
+/* Компактные отступы заголовка товара */
+.card h3 { margin: 0 0 4px; }
+
+/* Отступы между описанием и другими строками карточки */
+.card p { margin: 4px 0; }
+
+/* Цветовой кружок в одной строке с подписью */
+.color-name { display: flex; align-items: center; gap: 7px; }
+
+/* Круглый индикатор цвета товара */
+.color-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+}
+
+/* Жирное начертание цены */
+.price { font-weight: bold; }
+
+/* Универсальный стиль ссылок-кнопок и кнопок формы */
+.button {
+  display: inline-block;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Сетка карточек участников программы с промежутками */
+.people { display: grid; gap: 16px; margin-bottom: 12px; }
+
+/* Фото и сведения участника размещаются рядом */
+.person {
+  display: flex;
+  gap: 16px;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+/* Фиксированный размер фото участника без растягивания */
+.person img {
+  flex-shrink: 0;
+  align-self: center;
+  width: 120px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* Отступ под именем участника */
+.person h3 { 
+  margin: 0 0 4px; 
+
+}
+
+/* Интервалы между строками сведений об участнике */
+.person p { 
+  margin: 4px 0; 
+}
+
+/* Форма заказа: ограничиваем ширину для удобства чтения */
+form { 
+  max-width: 480px; 
+}
+
+/* Подпись и поле на отдельной строке */
+label { 
+  display: block; margin-bottom: 14px; 
+}
+
+/* Один стиль у текстового, числового поля и выпадающего списка */
+input[type="text"],
+input[type="number"],
+select {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 1rem;
+}
+
+/* Приглушённый цвет подсказки в пустом поле */
+input::placeholder { 
+  color: var(--muted); 
+}
+
+/* Общая рамка вариантов доставки */
+fieldset {
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+/* Интервалы между подписями способов доставки */
+fieldset label { 
+  margin: 6px 0; 
+}
+
+/* Полноширинный подвал с подписью по центру */
+footer {
+  width: 100vw;
+  margin: 0 calc((100% - 100vw) / 2);
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* Общая шапка сайта */
+.site-header {
+  width: 100vw;
+  margin: 0 calc((100% - 100vw) / 2);
+  padding: 14px max(22px, calc((100vw - 960px) / 2));
+  border: 0;
+  border-bottom: 1px solid rgba(120, 181, 240, 0.28);
+  border-radius: 0;
+  background:
+    radial-gradient(circle at 88% 0%, rgba(75, 155, 232, 0.2), transparent 38%),
+    linear-gradient(120deg, #292f3b, #202023 72%);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+/* Логотип выравнивает значок и название в одну строку */
+.site-header .brand {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 3px;
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+}
+
+/* Голубой значок буквы i в логотипе */
+.brand-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: linear-gradient(145deg, #78b5f0, #347fc4);
+  color: #ffffff;
+  font-size: 1.35rem;
+  font-style: italic;
+  letter-spacing: -0.08em;
+  box-shadow: 0 5px 16px rgba(75, 155, 232, 0.3);
+}
+
+/* Меню занимает свободное место рядом с логотипом */
+.site-header nav {
+  flex: 1;
+}
+
+/* Шапочная навигация без лишних рамок */
+.site-header nav ul {
+  align-items: center;
+  padding: 0;
+  border: 0;
+}
+
+/* Контейнер якорной панели на главной странице */
+.home-hero {
+  margin-bottom: 20px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+/* Общая карточка смыслового блока главной страницы */
+.home-section {
+  margin: 20px 0;
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+
+/* Заголовок без лишнего отступа сверху */
+.home-section h2 { margin-top: 0; }
+
+/* Вводный текст ограничен по ширине и выделен размером */
+.home-intro {
+  max-width: 650px;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+/* Адаптивные сетки карточек преимуществ и моделей */
+.home-benefits,
+.home-models {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin: 20px 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+/* Оформление одной карточки преимущества */
+.home-benefits li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  min-height: 76px;
+  padding: 14px;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+/* Перенос длинного текста в карточке преимущества */
+.home-benefits li > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Круглый декоративный знак перед преимуществом */
+.benefit-mark {
+  flex: 0 0 24px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(75, 155, 232, 0.16);
+  color: var(--accent-soft);
+  font-weight: bold;
+}
+
+/* Базовое оформление карточки модели */
+.home-models li {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+/* Название модели немного крупнее характеристик */
+.home-models strong { font-size: 1.05rem; }
+
+/* Вторичная характеристика модели отображается приглушённым цветом */
+.home-models span { color: var(--muted); }
+
+/* Отступы вокруг кнопки каталога в списке моделей */
+.lineup-copy > p { margin: 20px 0 8px; }
+
+/* Серый градиент блока линейки и аккуратная рамка фото */
+.home-lineup {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 82% 55%, rgba(180, 180, 185, 0.12), transparent 36%),
+    var(--surface);
+}
+
+/* Заголовок остаётся поверх декоративного фона */
+.home-lineup h2 {
+  position: relative;
+  z-index: 1;
+}
+
+/* Две колонки блока линейки: модели слева, фото справа */
+.lineup-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(220px, 0.85fr);
+  min-height: 340px;
+}
+
+/* Безопасная ширина текстовой колонки в сетке линейки */
+.lineup-copy {
+  min-width: 0;
+}
+
+/* Модели в линейке перечисляются друг под другом */
+.home-models {
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* Более компактный вид карточек модели внутри линейки */
+.home-models li {
+  padding: 12px 16px;
+  background: rgba(28, 28, 30, 0.82);
+}
+
+/* Фото занимает правую часть, сохраняет пропорции и не обрезается */
+.lineup-phone {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  width: calc(100% + 22px);
+  height: calc(100% + 22px);
+  margin-right: -22px;
+  margin-bottom: -22px;
+  max-width: none;
+  min-width: 0;
+  object-fit: contain;
+  object-position: right bottom;
+  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.34));
+}
+
+/* Акцентная кнопка перехода в каталог на главной */
+.home-page .button {
+  padding: 10px 18px;
+  box-shadow: 0 6px 18px rgba(75, 155, 232, 0.22);
+}
+
+/* Перестройка меню и ширины карточек для планшетов */
+@media (max-width: 900px) {
+  nav ul { align-items: center; }
+
+  .cards { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+}
+
+/* Вертикальная компоновка шапки, меню и карточек на телефонах */
+@media (max-width: 600px) {
+  h1 { font-size: 1.5rem; }
+
+  .site-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .site-header .brand {
+    margin: 0;
+  }
+
+  .site-header nav ul { padding: 0; }
+
+  .home-section { padding: 18px; }
+
+  .home-benefits { grid-template-columns: minmax(0, 1fr); }
+
+  /* Фото линейки под перечнем моделей на узком экране */
+  .lineup-layout {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  /* Фото целиком прижато к правому нижнему краю блока */
+  .lineup-phone {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: end;
+    width: calc(100% + 18px);
+    height: 238px;
+    margin: 0 -18px -18px 0;
+    max-width: none;
+    object-fit: contain;
+    object-position: right bottom;
+  }
+
+  nav ul { flex-direction: column; align-items: stretch; }
+
+  nav a { text-align: center; }
+
+  .page-nav { flex-direction: column; }
+
+  .person { flex-direction: column; }
+
+  .person img { width: 100%; height: auto; max-height: 280px; }
+
+  input[type="text"],
+  input[type="number"],
+  select { font-size: 16px; }
+}

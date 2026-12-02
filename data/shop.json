@@ -1,0 +1,12 @@
+[
+  {"code": "ipduo-silver", "title": "iPhone Duo", "color": "Серебристый", "colorHex": "#bfc3c7", "price": 249990, "image": "images/iphoneduosilver.png", "text": "Складной, экран 7.6\"", "memories": ["512 ГБ", "1 ТБ", "2 ТБ"]},
+  {"code": "ipduo-blue", "title": "iPhone Duo", "color": "Синий", "colorHex": "#617aaf", "price": 249990, "image": "images/iphoneduoblue.png", "text": "Складной, экран 7.6\"", "memories": ["512 ГБ", "1 ТБ", "2 ТБ"]},
+  {"code": "ip18promax-white", "title": "iPhone 18 Pro Max", "color": "Белый", "colorHex": "#ececec", "price": 159990, "image": "images/iphone18promaxwhite.png", "text": "Экран 6.9\"", "memories": ["256 ГБ", "512 ГБ", "1 ТБ"]},
+  {"code": "ip18promax-black", "title": "iPhone 18 Pro Max", "color": "Чёрный", "colorHex": "#252525", "price": 159990, "image": "images/iphone18promaxblack.png", "text": "Экран 6.9\"", "memories": ["256 ГБ", "512 ГБ", "1 ТБ"]},
+  {"code": "ip18promax-blue", "title": "iPhone 18 Pro Max", "color": "Голубой", "colorHex": "#6e91bd", "price": 159990, "image": "images/iphone18promaxblue.png", "text": "Экран 6.9\"", "memories": ["256 ГБ", "512 ГБ", "1 ТБ"]},
+  {"code": "ip18promax-burgundy", "title": "iPhone 18 Pro Max", "color": "Бордовый", "colorHex": "#7a1f34", "price": 159990, "image": "images/iphone18promaxburgundy.png", "text": "Экран 6.9\"", "memories": ["256 ГБ", "512 ГБ", "1 ТБ"]},
+  {"code": "ip18pro-white", "title": "iPhone 18 Pro", "color": "Белый", "colorHex": "#ececec", "price": 129990, "image": "images/iphone18prowhite.png", "text": "Экран 6.3\"", "memories": ["256 ГБ", "512 ГБ", "1 ТБ"]},
+  {"code": "ip18pro-black", "title": "iPhone 18 Pro", "color": "Чёрный", "colorHex": "#252525", "price": 129990, "image": "images/iphone18problack.png", "text": "Экран 6.3\"", "memories": ["256 ГБ", "512 ГБ", "1 ТБ"]},
+  {"code": "ip18pro-blue", "title": "iPhone 18 Pro", "color": "Голубой", "colorHex": "#6e91bd", "price": 129990, "image": "images/iphone18problue.png", "text": "Экран 6.3\"", "memories": ["256 ГБ", "512 ГБ", "1 ТБ"]},
+  {"code": "ip18pro-burgundy", "title": "iPhone 18 Pro", "color": "Бордовый", "colorHex": "#7a1f34", "price": 129990, "image": "images/iphone18proburgundy.png", "text": "Экран 6.3\"", "memories": ["256 ГБ", "512 ГБ", "1 ТБ"]}
+]
